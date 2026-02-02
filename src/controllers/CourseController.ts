@@ -1,7 +1,8 @@
-const courseService = require('../services/CourseService');
+import { Request, Response, NextFunction } from 'express';
+import courseService, { ListOptions } from '../services/CourseService';
 
-function handle(fn) {
-  return (req, res, next) => {
+function handle(fn: (req: Request, res: Response) => void) {
+  return (req: Request, res: Response, next: NextFunction): void => {
     try {
       fn(req, res);
     } catch (err) {
@@ -11,29 +12,29 @@ function handle(fn) {
 }
 
 class CourseController {
-  create(req, res) {
+  create(req: Request, res: Response): void {
     res.status(201).json(courseService.create(req.body));
   }
 
-  getById(req, res) {
+  getById(req: Request, res: Response): void {
     res.json(courseService.getById(req.params.id));
   }
 
-  getAll(req, res) {
-    res.json(courseService.getAll(req.query));
+  getAll(req: Request, res: Response): void {
+    res.json(courseService.getAll(req.query as ListOptions));
   }
 
-  update(req, res) {
+  update(req: Request, res: Response): void {
     res.json(courseService.update(req.params.id, req.body));
   }
 
-  delete(req, res) {
+  delete(req: Request, res: Response): void {
     res.json(courseService.delete(req.params.id));
   }
 }
 
 const c = new CourseController();
-module.exports = {
+export default {
   create: handle(c.create.bind(c)),
   getById: handle(c.getById.bind(c)),
   getAll: handle(c.getAll.bind(c)),

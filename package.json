@@ -2,14 +2,21 @@
   "name": "course-management-api",
   "version": "1.0.0",
   "description": "Minimal backend CRUD API for Course Management System",
-  "main": "src/server.js",
+  "main": "dist/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "ts-node-dev --respawn src/server.ts"
   },
-  "keywords": ["express", "crud", "courses", "api"],
+  "keywords": ["express", "crud", "courses", "api", "typescript"],
   "license": "MIT",
   "dependencies": {
     "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.3.0"
   }
 }

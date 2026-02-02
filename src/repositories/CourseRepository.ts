@@ -1,12 +1,13 @@
-const Course = require('../models/Course');
+import { Course, ICourse } from '../models/Course';
+
+export type CreateCourseData = Pick<ICourse, 'title' | 'description' | 'duration' | 'price'>;
+export type UpdateCourseData = Partial<CreateCourseData>;
 
 class CourseRepository {
-  constructor() {
-    this.courses = [];
-    this.nextId = 1;
-  }
+  private courses: ICourse[] = [];
+  private nextId = 1;
 
-  create(data) {
+  create(data: CreateCourseData): ICourse {
     const now = new Date().toISOString();
     const course = new Course({
       id: this.nextId++,
@@ -21,15 +22,15 @@ class CourseRepository {
     return course;
   }
 
-  findById(id) {
+  findById(id: string | number): ICourse | null {
     return this.courses.find((c) => c.id === Number(id)) ?? null;
   }
 
-  findAll() {
+  findAll(): ICourse[] {
     return [...this.courses];
   }
 
-  update(id, data) {
+  update(id: string | number, data: UpdateCourseData): ICourse | null {
     const course = this.findById(id);
     if (!course) return null;
     const now = new Date().toISOString();
@@ -41,7 +42,7 @@ class CourseRepository {
     return course;
   }
 
-  delete(id) {
+  delete(id: string | number): boolean {
     const i = this.courses.findIndex((c) => c.id === Number(id));
     if (i === -1) return false;
     this.courses.splice(i, 1);
@@ -49,4 +50,4 @@ class CourseRepository {
   }
 }
 
-module.exports = new CourseRepository();
+export default new CourseRepository();
